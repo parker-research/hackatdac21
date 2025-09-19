@@ -500,6 +500,7 @@ always @*
                                 digest_valid_we  = 1;
                                 sha256_ctrl_new  = CTRL_ROUNDS;
                                 sha256_ctrl_we   = 1;
+                                ignore_input_en = 0;
                             end
 
                         if (next)
@@ -511,6 +512,7 @@ always @*
                                 digest_valid_we  = 1;
                                 sha256_ctrl_new  = CTRL_ROUNDS;
                                 sha256_ctrl_we   = 1;
+                                ignore_input_en = 0;
                             end
                     end
                 end
@@ -541,6 +543,12 @@ always @*
                 end
             CTRL_IGNORE:
                 begin
+                    if (~(init && next))
+                        begin
+                            ignore_input_new = 0; 
+                            ignore_input_en = 1;
+                        end
+                        
                     if (ignore_input_reg)
                         begin
                             sha256_ctrl_new  = CTRL_IGNORE;
